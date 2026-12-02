@@ -19,7 +19,8 @@ with open("access_logs.txt", "r") as file:
     for line in file:
         total_lines += 1
 
-        match = log_pattern.search(line.strip())
+        
+        match = log_pattern.match(line.strip())
 
         if not match:
             unmatched_lines += 1
