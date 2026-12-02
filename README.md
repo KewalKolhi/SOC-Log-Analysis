@@ -1,11 +1,11 @@
-
 # SOC Log Analysis and Incident Detection Pipeline
 
 ## Project Overview
-This project is a beginner-level Security Operations Center (SOC) log analysis pipeline. It analyzes synthetic web server login logs to identify failed login attempts, count HTTP status codes, and identify IP addresses with the highest number of failed attempts.
+
+This project implements a Python-based Security Operations Center (SOC) log analysis workflow for Justice & Co. Law Associates. It analyzes synthetic web server login logs to identify failed login attempts, monitor HTTP response codes, and identify IP addresses with the highest number of denied login attempts.
 
 ## Project Information
-- Intern: Kewal
+- Intern: Kewal Kolhi
 - Client: Justice & Co. Law Associates
 - Department: Technology Cyber Security
 - Project Duration: 02 December 2026 – 08 December 2026
@@ -38,7 +38,7 @@ SOC-Log-Analysis/
 | 401 | Unauthorized |
 | 403 | Forbidden |
 
-In this project, HTTP 401 and 403 responses are counted as failed or denied attempts.
+Both HTTP 401 and 403 responses are counted as failed or denied login attempts.
 
 ## How to Run
 
@@ -56,7 +56,7 @@ This creates 500 synthetic login log entries in `access_logs.txt`.
 python analyze_logs.py
 ```
 
-The script analyzes the log file and displays a summary in the terminal.
+The script reads the generated log file and displays a summary of the login activity in the terminal.
 
 ## Sample Analysis Results
 
@@ -77,11 +77,14 @@ The script analyzes the log file and displays a summary in the terminal.
 | 192.0.2.25 | 23 |
 | 192.0.2.15 | 21 |
 
-**Note:** These are sample results from one generated dataset. Because the log generator uses random values, results may change each time it runs.
+**Note:** These results represent one generated dataset. Since the log generator uses random values, results may change each time it runs.
 
-## Important Note
-The log entries and IP addresses are synthetic and created for educational purposes. A high number of failed attempts may indicate suspicious activity, but it does not independently confirm an attack.
+## Data Note
+
+The project uses synthetic web server log records to demonstrate and validate the log ingestion and analysis workflow. The generated IP addresses and login events are test data and do not represent actual client traffic.
+
+A high number of failed login attempts may indicate suspicious activity, but it does not independently confirm an attack.
 
 ## Project Status
-**Task 1: Log Generation and Analysis — Core implementation completed.**
 
+**Task 1: Log Generation and Analysis — Core implementation completed.**
