@@ -9,28 +9,40 @@ log_pattern = re.compile(
 status_counts = Counter()
 failed_by_ip = Counter()
 unique_ips = set()
+
+total_lines = 0
 total_requests = 0
+unmatched_lines = 0
+failed_attempts = 0
 
 with open("access_logs.txt", "r") as file:
     for line in file:
-        match = log_pattern.search(line)
+        total_lines += 1
 
-        if match:
-            ip = match.group(1)
-            status = int(match.group(2))
+        match = log_pattern.search(line.strip())
 
-            total_requests += 1
-            unique_ips.add(ip)
-            status_counts[status] += 1
+        if not match:
+            unmatched_lines += 1
+            continue
 
-            if status in (401, 403):
-                failed_by_ip[ip] += 1
+        ip = match.group(1)
+        status = int(match.group(2))
+
+        total_requests += 1
+        unique_ips.add(ip)
+        status_counts[status] += 1
+
+        if status in (401, 403):
+            failed_by_ip[ip] += 1
+            failed_attempts += 1
 
 print("\n========== SOC LOG ANALYSIS ==========")
 
-print(f"Total Requests       : {total_requests}")
-print(f"Unique IP Addresses  : {len(unique_ips)}")
-print(f"Failed Attempts      : {failed_by_ip.total()}")
+print(f"Total Log Lines       : {total_lines}")
+print(f"Parsed Requests       : {total_requests}")
+print(f"Unmatched Lines       : {unmatched_lines}")
+print(f"Unique IP Addresses   : {len(unique_ips)}")
+print(f"Failed Attempts       : {failed_attempts}")
 
 print("\nHTTP STATUS FREQUENCY")
 print("-------------------------------------")
