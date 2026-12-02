@@ -18,6 +18,7 @@ This project implements a Python-based Security Operations Center (SOC) log anal
 - Identify failed or denied login attempts.
 - Calculate HTTP status code frequency.
 - Identify the top 3 IP addresses with the most failed attempts.
+- **Additional Analysis:** The top 3 IP addresses with the most failed login attempts and HTTP status code frequency are additional analysis features implemented beyond the client's core requirements.
 
 ## Project Structure
 
