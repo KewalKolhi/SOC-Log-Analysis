@@ -59,17 +59,23 @@ DR-001 identifies more than five failed login attempts from the same IP address 
 The observed pattern is mapped to Password Guessing because repeated failed login attempts can be associated with password-guessing behavior.
 
 However, the available logs do not confirm that passwords were actually guessed. HTTP 403 responses may also indicate an authorization restriction.
-
 ## 5. Impact Assessment
 
-Based on the available synthetic logs:
+The analysis identified six failed login-related HTTP responses from source IP `198.51.100.99` within 49 seconds.
 
-- Repeated login failures were observed from one source IP.
-- No successful authentication can be confirmed from these six events.
-- No specific user account can be identified because usernames are not included in the logs.
-- No data access, data exposure, or system compromise can be confirmed.
+**Confirmed Findings:**
+- Repeated failed login-related attempts were observed.
+- No successful access to the document portal was confirmed.
+- No evidence of data access or data exposure was identified in the available logs.
+- No system compromise was confirmed.
 
-**Assessment:** Suspicious login pattern detected; actual impact remains unconfirmed.
+**What the Attacker Gained:**
+
+There is no evidence that the source IP gained access to the portal, user accounts, or client documents.
+
+**Security Assessment:** Suspicious login attempts detected. No breach or successful unauthorized access confirmed.
+
+Further investigation using authentication and application logs is recommended to establish whether any activity occurred outside the available sample.
 
 ## 6. Recommended Remediation and Next Steps
 
